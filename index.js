@@ -37,12 +37,13 @@ if(new URLSearchParams(window.location.search).get('c2')){qcolor2 = new URLSearc
 var qcolor3 = "None";
 if(new URLSearchParams(window.location.search).get('c3')){qcolor3 = new URLSearchParams(window.location.search).get('c3')}; //colors3
 var qcolors = R.random_int(1,6);
-if(new URLSearchParams(window.location.search).get('c')){qcolors = new URLSearchParams(window.location.search).get('c')}; //number of colors
+if(new URLSearchParams(window.location.search).get('c')){qcolors = parseInt(new URLSearchParams(window.location.search).get('c'),10)}; //number of colors
 var qsize = "2";
 if(new URLSearchParams(window.location.search).get('s')){qsize = new URLSearchParams(window.location.search).get('s')}; //size
 var qcomplexity = R.random_int(1,10);
-if(new URLSearchParams(window.location.search).get('d')){qcomplexity = new URLSearchParams(window.location.search).get('d')}; //size
-qcomplexity = qcomplexity+3;
+if(new URLSearchParams(window.location.search).get('d')){qcomplexity = parseInt(new URLSearchParams(window.location.search).get('d'),10)}; //density 1-10
+if(!Number.isFinite(qcomplexity)){qcomplexity = R.random_int(1,10)};
+qcomplexity = Math.min(Math.max(qcomplexity,1),10)+3;
 
 var qorientation =R.random_int(1,2) < 2 ? "portrait" : "landscape";
 var qframecolor = R.random_int(0,3) < 1 ? "White" : R.random_int(1,3) < 2 ? "Mocha" : "Random";
